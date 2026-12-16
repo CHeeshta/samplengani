@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>John Daryl &amp; Jersey – Wedding Invitation</title>
+<meta name="claude:search" content="A wedding invitation website. An animated boarding pass and wedding passport meet in the middle; tapping the passport opens a photo carousel with the couple's names, a countdown to January 24, 2027 in Philippine time, a photo gallery and a video. Gold and cream travel theme.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;600&display=swap">
+<style>
+:root{--bg:#fce8d0;--ink:#8a5c1f;--gold:#b07a2c;--card:#fff4e3;--pw:min(78vw,48vh,420px);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#f3dcc0}}
+:root[data-theme="dark"]{--bg:#f3dcc0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);overflow:hidden;font-family:"Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.script{font-family:"Great Vibes","Snell Roundhand","Brush Script MT",cursive;font-weight:400}
+button{all:unset;cursor:pointer}
+/* intro */
+#intro{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;transition:opacity .8s;cursor:pointer}
+#intro.out{opacity:0;pointer-events:none}
+.comp{position:relative;width:var(--pw);height:calc(var(--pw)*1.74)}
+.card{position:absolute;display:block;filter:drop-shadow(0 10px 18px rgba(120,80,20,.28))}
+.ticket{left:50%;top:0;width:calc(var(--pw)*.62);margin-left:calc(var(--pw)*-.31);z-index:1;border-radius:4% / 1.6%;animation:down 2.4s cubic-bezier(.22,.8,.24,1) .3s both}
+.passport{left:0;bottom:0;width:var(--pw);z-index:2;border-radius:4% / 2.7%;animation:up 2.4s cubic-bezier(.22,.8,.24,1) .3s both}
+@keyframes down{from{transform:translateY(-120vh)}to{transform:translateY(0)}}
+@keyframes up{from{transform:translateY(120vh)}to{transform:translateY(0)}}
+.hint{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));text-align:center;font-size:15px;letter-spacing:.25em;text-transform:uppercase;opacity:0;animation:fade 1s ease 3s forwards,pulse 2s ease-in-out 4s infinite}
+@keyframes fade{to{opacity:.8}}
+@keyframes pulse{50%{opacity:.35}}
+/* main */
+#main{position:fixed;inset:0;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity 1s}
+#main.in{opacity:1;visibility:visible}
+section{padding:40px 16px;text-align:center;max-width:480px;margin:0 auto}
+h2{font-size:clamp(34px,8vw,48px);margin:0 0 8px}
+.eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:14px}
+.col{max-width:480px;margin:0 auto;background:#fffaf2}
+.carousel{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--card)}
+.track{display:flex;height:100%;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.slide{flex:0 0 100%;height:100%;position:relative}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+.ph{width:100%;height:100%;display:grid;place-items:center;font-size:22px;letter-spacing:.2em;text-transform:uppercase;background:linear-gradient(135deg,#f7dcb6,#fff1da 50%,#efc98f);color:var(--gold);border:1px dashed var(--gold);box-sizing:border-box}
+.names{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding:0 18px;color:#fff;text-align:center;background:rgba(30,25,35,.3);text-shadow:0 2px 10px rgba(0,0,0,.4);pointer-events:none;z-index:1}
+.nm{font-size:clamp(18px,5.4vw,26px);letter-spacing:.06em;text-transform:uppercase;font-weight:500;line-height:1.15}
+.amp{display:flex;align-items:center;gap:10px;margin:4px 0}
+.amp i{flex:1;height:1px;background:rgba(255,255,255,.9)}
+.amp span{font-size:20px;line-height:1}
+.strip{position:relative;padding:16px 14px 14px;background:radial-gradient(circle at 0% 100%,#f3d9b4 0,transparent 45%),#fff6ea;text-align:center}
+@media (max-width:700px){.nav{display:none!important}}
+.nav{display:none;position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:rgba(255,244,227,.85);color:var(--ink);display:grid;place-items:center;font-size:22px;z-index:2}
+.prev{left:10px}.next{right:10px}
+.dots{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:2}
+.dots i{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.5)}
+.dots i.on{background:#fff;transform:scale(1.4)}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.count div{background:#fff;border-radius:10px;padding:10px 2px;box-shadow:0 2px 8px rgba(120,80,20,.12)}
+.count b{display:block;font-size:clamp(26px,7.5vw,40px);font-weight:600;line-height:1}
+.count span{font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.note{margin-top:12px;font-size:15px;opacity:.8}
+.grid{display:grid;grid-template-columns:1fr;gap:6px}
+.grid .tile{aspect-ratio:4/5;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .ph{font-size:15px}
+.video{aspect-ratio:16/9;border-radius:16px;overflow:hidden;margin-top:18px;background:var(--card);box-shadow:0 12px 28px rgba(120,80,20,.25)}
+.video video{width:100%;height:100%;display:block;background:#000}
+.verse{padding:48px 28px 20px}
+.vtext{font-size:clamp(26px,7vw,34px);line-height:1.35;margin:14px 0 10px}
+.ref{letter-spacing:.25em;text-transform:uppercase;font-size:14px}
+footer{padding:30px 16px 50px;text-align:center;font-size:30px}
+@media (prefers-reduced-motion:reduce){.card{animation-duration:.01s;animation-delay:0s}.track{transition:none}}
+/* entourage */
+.ent{padding-bottom:30px}
+.grp{margin-top:22px}
+.role{letter-spacing:.25em;text-transform:uppercase;font-size:14px;color:var(--gold);margin-bottom:6px}
+.role.sub{letter-spacing:.2em;font-size:13px;opacity:.85;margin-bottom:2px}
+.role.big{font-size:17px;font-weight:600;letter-spacing:.3em}
+.ppl div{font-size:clamp(19px,5.2vw,23px);line-height:1.45}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
+.pair>div{font-size:clamp(15px,4.2vw,19px);line-height:1.6}
+.ps{margin-top:10px}
+.orn{margin:26px 0 4px;color:var(--gold);font-size:22px;opacity:.7}
+/* entourage page */
+#entpage{position:fixed;inset:0;overflow-y:auto;background:var(--bg);z-index:10;display:none;padding-top:env(safe-area-inset-top,0px)}
+#entpage.open{display:block}
+.entbar{position:sticky;top:0;padding:12px 16px;background:var(--bg);z-index:2}
+#entback{display:inline-block;letter-spacing:.2em;text-transform:uppercase;font-size:14px;color:var(--gold);padding:6px 4px}
+.entwrap{padding-bottom:40px}
+.entbtn{display:block;margin:6px auto 0;padding:14px 28px;border:1px solid var(--gold);border-radius:999px;letter-spacing:.25em;text-transform:uppercase;font-size:14px;color:var(--ink);background:var(--card);box-shadow:0 4px 12px rgba(120,80,20,.18);text-align:center}
+</style></head>
+<body>
+<div id="intro">
+  <div class="comp">
+    <img class="card ticket" alt="Boarding pass for our wedding" src="images/ticket.jpg">
+    <img class="card passport" alt="Wedding passport, John Daryl &amp; Jersey, January 24, 2027" src="images/passport.jpg">
+  </div>
+  <div class="hint">Tap the passport to open</div>
+</div>
+
+<div id="main">
+  <div class="col">
+    <div class="carousel" id="car">
+      <div class="track" id="track"></div>
+      <div class="names">
+        <div class="nm">John Daryl B. Tamayo</div>
+        <div class="amp"><i></i><span>&amp;</span><i></i></div>
+        <div class="nm">Jersey Maniba</div>
+      </div>
+      <button class="nav prev" id="prev" aria-label="Previous photo">‹</button>
+      <button class="nav next" id="next" aria-label="Next photo">›</button>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="strip">
+      <div class="count" id="count"></div>
+      <div class="note" id="note">January 24, 2027 · Philippine Standard Time</div>
+    </div>
+  </div>
+  <section>
+    <div class="eyebrow">Watch</div>
+    <h2 class="script">Our Story</h2>
+    <div class="video" id="video"></div>
+  </section>
+    <section class="verse">
+    <div class="eyebrow">Bible Verse</div>
+    <p class="vtext script">And if one prevail against him, two shall withstand him; and a threefold cord is not quickly broken.</p>
+    <div class="ref">Ecclesiastes 4:12</div>
+  </section>
+  <div style="text-align:center;padding:0 16px 10px"><button class="entbtn" id="entopen">View Our Entourage</button></div>
+  <footer class="script">J &amp; J ♡</footer>
+</div>
+
+<div id="entpage"><div class="entbar"><button id="entback">&lsaquo; Back</button></div><div class="entwrap">
+<section class="ent"><div class="eyebrow">With Love &amp; Gratitude</div><h2 class="script">Our Entourage</h2>
+<div class="grp"><div class="role">Groom&rsquo;s Parents</div><div class="ppl"><div>Mr. Arnel Tamayo</div><div>Mrs. Elizabeth Baines</div></div></div>
+<div class="grp"><div class="role">Bride&rsquo;s Parents</div><div class="ppl"><div>Mr. Jerrson Riola</div><div>Mrs. Loriely Maniba</div></div></div>
+<div class="orn">&#10086;</div>
+<div class="grp"><div class="role">Best Man</div><div class="ppl"><div>John Kenneth Tamayo</div></div></div>
+<div class="grp"><div class="role">Maid of Honor</div><div class="ppl"><div>Angel Mae Riola</div></div></div>
+<div class="orn">&#10086;</div>
+<div class="grp"><div class="role big">Secondary Sponsors</div></div>
+<div class="grp"><div class="role sub">Veil</div><div class="ppl"><div>Ivy Jean Paronable</div><div>Den Jeego Gadioma</div></div></div>
+<div class="grp"><div class="role sub">Candle</div><div class="ppl"><div>Kyra Lhyn Calizo</div><div>Jomel Morales</div></div></div>
+<div class="grp"><div class="role sub">Cord</div><div class="ppl"><div>Janessa Fajardo</div><div>Marc Jayter Padilla</div></div></div>
+<div class="orn">&#10086;</div>
+<div class="grp"><div class="role">Groomsmen</div><div class="ppl"><div>Archie Tamayo</div><div>Robert Prince Tamayo</div><div>John Rafael Torres</div><div>Jake Izen Tamayo</div><div>Christian Andrey Sim</div></div></div>
+<div class="grp"><div class="role">Bridesmaids</div><div class="ppl"><div>Loraine Torres</div><div>Cassandra Nicole Dasal</div><div>Archiel Tamayo</div><div>Melody Riola</div><div>Jerrylyn Sim</div></div></div>
+<div class="grp"><div class="role">Junior Groomsman</div><div class="ppl"><div>Kian Jay Ballesteros</div></div></div>
+<div class="grp"><div class="role">Junior Bridesmaid</div><div class="ppl"><div>Kyrie Riola</div></div></div>
+<div class="grp"><div class="role">Little Bride</div><div class="ppl"><div>Den Wanda Gadioma</div></div></div>
+<div class="grp"><div class="role">Flower Girls</div><div class="ppl"><div>Elerry Heart Sim</div><div>Freya Aphrodite Tianan</div><div>Sabrinah Riola</div></div></div>
+<div class="orn">&#10086;</div>
+<div class="grp"><div class="role big">Bearers</div></div>
+<div class="grp"><div class="role sub">Bible Bearer</div><div class="ppl"><div>Jecko Aele Gadioma</div></div></div>
+<div class="grp"><div class="role sub">Coin Bearer</div><div class="ppl"><div>Rain Andrew Flores</div></div></div>
+<div class="grp"><div class="role sub">Ring Bearer</div><div class="ppl"><div>Gael Frayn Balat</div></div></div>
+<div class="orn">&#10086;</div>
+<div class="grp"><div class="role big">Principal Sponsors</div><div class="pair ps"><div>Mr. Wilson Riola</div><div>Mrs. Maricel Riola</div><div>Mr. Ronald Garcia</div><div>Mrs. Corazon Garcia</div><div>Mr. Bernabe Salayog</div><div>Mrs. Kristine De Vera</div><div>Mr. Steve Garcia</div><div>Mrs. Sunshine Garcia</div><div>Mr. Roy Riola</div><div>Mrs. Bella Manangan</div><div>Mr. Arthur Samson</div><div>Mrs. Tanacia Delion</div><div>Mr. Emmanuel Corpuz</div><div>Mrs. Sanny Juralbal</div><div>Mr. Ruel Balat</div><div>Mrs. Sharlyn Balat</div><div>Mr. Jose Joseph Daduya</div><div>Mrs. Gemma Osilla</div><div>Mr. Patricio Macalanda</div><div>Mrs. Michelle Daduya</div><div>Mr. Pepe Padilla</div><div>Mrs. Emilda Benito</div><div>Mr. Joel Tamayo</div><div>Mrs. Paula Daduya</div><div>Mr. Ariel Tamayo</div><div>Mrs. Jennilyn Caoile</div><div>Mr. Arwin Tamayo</div><div>Mrs. Michelle Ann Guiling</div><div>Mr. Cristian Ico</div><div>Mrs. Lanie Caoile</div><div>Mr. Leoncho Gamana</div><div>Mrs. Vilma Ocsan</div><div>Mr. Felix Libag</div><div>Mrs. Meriam Icban</div><div>Mr. John Marcus Tamayo</div><div>Mrs. Aida Suyat</div><div>Mr. Artem Tamayo</div><div>Mrs. Emily Rabang</div><div>Mr. Reggie Tarlit</div><div>Mrs. Arlyn Tamayo</div></div></div>
+</section>
+</div></div>
+
+<script>
+// ---- Put photo/video sources here (empty = placeholder) ----
+var CAROUSEL=[];for(var n=1;n<=15;n++)CAROUSEL.push("images/photo-"+(n<10?"0":"")+n+".jpg"); // images/photo-01.jpg ... photo-15.jpg
+var VIDEO="images/video.mp4"; // images/video.mp4
+var WEDDING="2027-01-24T00:00:00+08:00"; // Philippine time (UTC+8)
+
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
+function pic(src,label,cls){var d=el("div",cls);if(src){var i=new Image();i.alt=label;i.onerror=function(){d.innerHTML="";d.appendChild(el("div","ph",label))};i.src=src;d.appendChild(i)}else d.appendChild(el("div","ph",label));return d}
+
+// open
+var intro=document.getElementById("intro"),main=document.getElementById("main");
+intro.addEventListener("click",function(){intro.classList.add("out");main.classList.add("in");start();});
+
+// carousel
+var N=15,idx=0,timer,track=document.getElementById("track"),dots=document.getElementById("dots");
+for(var i=0;i<N;i++){track.appendChild(pic(CAROUSEL[i],"Photo "+(i+1),"slide"));dots.appendChild(el("i"))}
+function go(n){idx=(n+N)%N;track.style.transform="translateX(-"+idx*100+"%)";[].forEach.call(dots.children,function(d,k){d.className=k===idx?"on":""})}
+function auto(){clearInterval(timer);timer=setInterval(function(){go(idx+1)},4000)}
+document.getElementById("prev").onclick=function(){go(idx-1);auto()};
+document.getElementById("next").onclick=function(){go(idx+1);auto()};
+var sx=null,car=document.getElementById("car");
+car.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
+car.addEventListener("touchend",function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40){go(idx+(d<0?1:-1));auto()}sx=null});
+go(0);
+
+// countdown
+var cnt=document.getElementById("count"),cells={};
+["Days","Hours","Minutes","Seconds"].forEach(function(l){var d=el("div"),b=el("b","","0");d.appendChild(b);d.appendChild(el("span","",l));cnt.appendChild(d);cells[l]=b});
+function tick(){var s=Math.floor((new Date(WEDDING)-Date.now())/1000);
+  if(s<=0){cnt.style.display="none";document.getElementById("note").textContent="Today is the day! ♡";return}
+  cells.Days.textContent=Math.floor(s/86400);cells.Hours.textContent=String(Math.floor(s%86400/3600)).padStart(2,"0");
+  cells.Minutes.textContent=String(Math.floor(s%3600/60)).padStart(2,"0");cells.Seconds.textContent=String(s%60).padStart(2,"0")}
+tick();setInterval(tick,1000);
+
+// gallery + video
+var v=document.getElementById("video");
+if(VIDEO){var vi=document.createElement("video");vi.controls=true;vi.playsInline=true;vi.onerror=function(){v.innerHTML="";v.appendChild(el("div","ph","Video coming soon"))};vi.src=VIDEO;v.appendChild(vi)}else v.appendChild(el("div","ph","Video coming soon"));
+var ep=document.getElementById("entpage");
+document.getElementById("entopen").onclick=function(){ep.classList.add("open");ep.scrollTop=0};
+document.getElementById("entback").onclick=function(){ep.classList.remove("open")};
+function start(){auto()}
+</script>
+</body></html>
